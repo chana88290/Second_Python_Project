@@ -1,0 +1,53 @@
+{
+  "name": "type_a",
+  "date_format": "%d/%m/%Y",
+  "decimal_places": 2,
+  "review_below": 0.6,
+  "slots": ["shabbat", "p150", "p125", "p100", "total", "break", "exit", "entry", "place", "day", "day", "date"],
+  "buckets": ["p100", "p125", "p150", "shabbat"],
+  "variation": {
+    "max_shift_min": 20,
+    "duration_jitter_min": 15,
+    "earliest_min": 300,
+    "latest_min": 1320
+  },
+  "limits": {
+    "min_daily_min": 60,
+    "max_daily_min": 720,
+    "max_monthly_min": 19200
+  },
+  "render": {
+    "margin": 2,
+    "columns": {
+      "entry": {"field": "start_min", "format": "clock"},
+      "exit": {"field": "end_min", "format": "clock"},
+      "break": {"field": "break_min", "format": "clock"},
+      "total": {"field": "worked_min", "format": "hours"},
+      "p100": {"field": "rate_buckets.p100", "format": "hours"},
+      "p125": {"field": "rate_buckets.p125", "format": "hours"},
+      "p150": {"field": "rate_buckets.p150", "format": "hours"},
+      "shabbat": {"field": "rate_buckets.shabbat", "format": "hours"}
+    }
+  },
+  "summary": {
+    "margin": 1,
+    "align": "right",
+    "cells": {
+      "row:date": {"total": "days", "format": "count"},
+      "row:break": {"total": "break", "format": "clock"},
+      "row:total": {"total": "total", "format": "hours"},
+      "row:p100": {"total": "p100", "format": "hours"},
+      "row:p125": {"total": "p125", "format": "hours"},
+      "row:p150": {"total": "p150", "format": "hours"},
+      "row:shabbat": {"total": "shabbat", "format": "hours"},
+      "box:0": {"total": "days", "format": "count"},
+      "box:1": {"total": "total", "format": "short_hours"},
+      "box:2": {"total": "p100", "format": "short_hours"},
+      "box:3": {"total": "p125", "format": "short_hours"},
+      "box:4": {"total": "p150", "format": "short_hours"},
+      "box:5": {"total": "shabbat", "format": "short_hours"},
+      "box:6": {"total": null, "format": "short_hours"},
+      "box:7": {"total": null, "format": "short_hours"}
+    }
+  }
+}

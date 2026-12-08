@@ -1,0 +1,40 @@
+{
+  "name": "type_b",
+  "date_format": "%d/%m/%y",
+  "decimal_places": 2,
+  "review_below": 0.6,
+  "slots": ["total", "exit", "entry", "date"],
+  "header_fields": ["days", "total", "rate", "pay"],
+  "header_min_confidence": 0.3,
+  "plausibility_gap": 60,
+  "variation": {
+    "max_shift_min": 12,
+    "duration_jitter_min": 10,
+    "earliest_min": 360,
+    "latest_min": 1080
+  },
+  "limits": {
+    "min_daily_min": 60,
+    "max_daily_min": 600,
+    "max_monthly_min": 14400
+  },
+  "render": {
+    "margin": 2,
+    "bold": true,
+    "columns": {
+      "entry": {"field": "start_min", "format": "clock_short"},
+      "exit": {"field": "end_min", "format": "clock_short"},
+      "total": {"field": "worked_min", "format": "hours"}
+    }
+  },
+  "summary": {
+    "margin": 1,
+    "align": "center",
+    "cells": {
+      "header:days": {"total": null, "format": "count"},
+      "header:total": {"total": "total", "format": "hours"},
+      "header:rate": {"total": null, "format": "hours"},
+      "header:pay": {"total": "pay", "format": "money"}
+    }
+  }
+}

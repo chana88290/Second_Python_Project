@@ -1,0 +1,2 @@
+[console_scripts]
+attendance-synth = attendance_synth.cli:main

@@ -1,0 +1,31 @@
+[project]
+name = "attendance-synth"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "pymupdf",
+  "pytesseract",
+  "opencv-python-headless",
+  "numpy",
+  "pillow",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+attendance-synth = "attendance_synth.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"attendance_synth.report_types.type_a" = ["spec.json"]
+"attendance_synth.report_types.type_b" = ["spec.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

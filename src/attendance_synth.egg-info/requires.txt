@@ -1,0 +1,8 @@
+pymupdf
+pytesseract
+opencv-python-headless
+numpy
+pillow
+
+[dev]
+pytest
